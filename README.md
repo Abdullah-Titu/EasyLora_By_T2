@@ -1,8 +1,10 @@
-# EasyLora_By_T2
+# EasyLora_By_T2: easy LoRa library for RA-02 / SX1278 (Arduino, STM32, ESP32)
 
 [![Check](https://github.com/Abdullah-Titu/EasyLora_By_T2/actions/workflows/check.yml/badge.svg)](https://github.com/Abdullah-Titu/EasyLora_By_T2/actions/workflows/check.yml)
 
-One-line LoRa for the Ai-Thinker RA-02 (SX1278, 433 MHz) on Arduino, STM32 and ESP32.
+A beginner-friendly Arduino library for the **Ai-Thinker RA-02 LoRa module (SX1278, 433 MHz)**. Send and receive wireless data with one line of code on an Arduino Uno or Nano, STM32 Black Pill or ESP32. It suits sensor telemetry, remote monitoring, robots and student CubeSat projects.
+
+[Install](#install) · [Wiring](#wiring) · [Functions](#functions) · [Examples](#examples) · [Troubleshooting](#troubleshooting) · [FAQ](#faq)
 
 **Sender**
 
@@ -44,6 +46,8 @@ The radio starts itself the first time you use it. No other library is needed.
 Start with `4_CheckAndSettings`. It prints `RA-02 found` when the wiring is right.
 
 ## Wiring
+
+How to connect the RA-02 to an Arduino Uno, Nano, STM32 or ESP32:
 
 | RA-02 | Uno / Nano | STM32 Black Pill / Blue Pill | ESP32 |
 |-------|-----------|------------------------------|-------|
@@ -125,6 +129,29 @@ Check which frequencies and power levels are allowed where you live.
 | Stops or resets while sending | The supply is too weak: add a capacitor or a separate 3.3 V regulator |
 | `sendSure()` always returns `false` | The other board must run this library and call `receive()` often |
 | No Serial output on a Black Pill | Set **Tools > USB support** to **CDC (generic 'Serial' supersede U(S)ART)** |
+
+## FAQ
+
+**How do I send sensor data over LoRa with an Arduino?**
+Read your sensors, then call `send(temperature, humidity, pressure)`. It arrives as one CSV line such as `24.50,61.00,1008.32`. See `3_Telemetry`.
+
+**Can I use the RA-02 with a 5 V Arduino Uno?**
+Yes, but power it from 3.3 V and put a level shifter on NSS, RST, SCK and MOSI. The module is not 5 V tolerant.
+
+**Do I need to connect DIO0?**
+No. Only the SPI pins, NSS and RST are used.
+
+**How do I know a LoRa message was received?**
+Use `sendSure()` instead of `send()`. It waits for a confirmation and retries if the message is lost.
+
+**Can more than two radios talk to each other?**
+Yes. Give each one a number with `RA02.address()` and use `sendTo()`. See `6_ManyRadios`.
+
+**How do I get more range?**
+Use a good antenna placed high up, then raise `RA02.range()` towards 12 on both sides. Higher levels reach farther but send more slowly.
+
+**Is this LoRaWAN?**
+No. It is direct radio-to-radio LoRa, so it needs no gateway, internet or account.
 
 ## Contributing
 

@@ -1,0 +1,4 @@
+extras/test/test
+*.o
+*.zip
+.DS_Store
